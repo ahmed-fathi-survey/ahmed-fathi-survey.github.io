@@ -84,7 +84,7 @@ details.adv[open]>summary{border-bottom:1px solid var(--line);margin-bottom:13px
 <nav class="tabs no-print"><button class="tab active" data-tab="simple">حساب طبقة</button><button class="tab" data-tab="quant">طبقات متعددة</button><button class="tab" data-tab="cross">القطاع والميول</button><button class="tab" data-tab="sections">حصر القطاعات</button><button class="tab" data-tab="earth">الحفر والردم</button><button class="tab" data-tab="guide">المعادلات</button></nav>
 
 <section id="simple" class="panel active">
-<div class="sintro"><b>حاسبة طبقة واحدة — بالخطوات</b><span>اكتب الطول والعرض والسمك ونسبة الدمك. تحت هتلاقي كل رقم ومعادلة اللي طلّعته، والنتيجة بتتحدّث لوحدها وأنت بتكتب.</span></div>
+<div class="sintro"><b>حاسبة طبقة واحدة — بالخطوات</b><span>اكتب الطول والعرض والسمك، وظبّط معامل الدمك. تحت هتلاقي الكمية على القطاع والتوريد المطلوب، وفي الآخر تحويل بالعكس من التوريد للقطاع. كل رقم جنبه معادلته.</span></div>
 
 <div class="card">
 <h2><span class="step">١</span>الطريق</h2>
@@ -108,18 +108,31 @@ details.adv[open]>summary{border-bottom:1px solid var(--line);margin-bottom:13px
 <button type="button" class="chip" data-thick="25">٢٥ سم</button>
 <button type="button" class="chip on" data-thick="30">٣٠ سم</button>
 </div>
-<div class="sfields" style="margin-top:14px">
-<div class="sfield"><label for="sComp">نسبة الدمك (%)</label><input id="sComp" class="num" type="text" inputmode="decimal" autocomplete="off" value="98"><div class="shint">المطلوبة في المواصفة — ٩٨٪ يعني الطبقة بتتدمك لـ٩٨٪ من أقصى كثافة معملية. أقل نسبة = وزن مطلوب أقل.</div></div>
+</div>
+
+<div class="card">
+<h2><span class="step">٣</span>معاملات الحساب</h2>
+<div class="sfields">
+<div class="sfield"><label for="sFactor">معامل الدمك (فضفاض ÷ مدموك)</label><input id="sFactor" class="num" type="text" inputmode="decimal" autocomplete="off" value="1.25"><div class="shint">بيتحدد من المورد أو التجربة الميدانية — سن/تراب ≈ 1.25. مش رقم ثابت لكل مادة.</div></div>
+<div class="sfield"><label for="sComp">نسبة الدمك المطلوبة (%)</label><input id="sComp" class="num" type="text" inputmode="decimal" autocomplete="off" value="98"><div class="shint">من المواصفة — ٩٨٪ يعني الطبقة بتتدمك لـ٩٨٪ من أقصى كثافة معملية.</div></div>
 <div class="sfield"><label for="sRho">كثافة الطبقة المدموكة (طن/م³)</label><input id="sRho" class="num" type="text" inputmode="decimal" autocomplete="off" value="2.35"><div class="shint">أسفلت ≈ 2.35 · أساس حصوي ≈ 2.20 — عدّلها لو مادتك غير كده</div></div>
 </div>
 </div>
 
 <div class="card">
-<h2><span class="step">٣</span>النتيجة والمعادلة</h2>
+<h2><span class="step">٤</span>من القطاع للتوريد</h2>
 <div class="rhead" id="sHead"></div>
 <div id="sEqs"></div>
 <div class="snote" id="sNote"></div>
 <div class="actions no-print"><button class="btn light" id="sCopy">نسخ النتيجة</button><button class="btn light" id="sReset">ابدأ من جديد</button></div>
+</div>
+
+<div class="card">
+<h2><span class="step">٥</span>بالعكس: من التوريد للقطاع</h2>
+<div class="sfields">
+<div class="sfield"><label for="sSupply">كمية التوريد اللي عندك (م³)</label><input id="sSupply" class="num" type="text" inputmode="decimal" autocomplete="off" value="15"><div class="shint">الفضفاض اللي نازل من العربية — مثال 15 م³</div></div>
+</div>
+<div id="sRev"></div>
 </div>
 
 <details class="adv no-print">
@@ -128,7 +141,6 @@ details.adv[open]>summary{border-bottom:1px solid var(--line);margin-bottom:13px
 <div class="sfields">
 <div class="sfield"><label for="sWidthMode">عرض الطريق على الطول</label><select id="sWidthMode"><option value="fixed">ثابت</option><option value="ends">متغير (بداية ونهاية)</option></select><div class="shint">سيبها «ثابت» لو العرض واحد في الطول كله</div></div>
 <div class="sfield"><label for="sWaste">نسبة الهدر (%)</label><input id="sWaste" class="num" type="text" inputmode="decimal" autocomplete="off" placeholder="اختياري"><div class="shint">زيادة على التوريد — 5 يعني ٥٪. سيبها فاضية لو مش عايزها</div></div>
-<div class="sfield"><label for="sFactor">معامل تحويل الفرش (لحساب التوريد بالمتر المكعب)</label><input id="sFactor" class="num" type="text" inputmode="decimal" autocomplete="off" placeholder="اختياري"><div class="shint">من القطاع التجريبي — مثال 1.18. سيبها فاضية لو بتشتري بالطن</div></div>
 <div class="sfield" id="sWStartWrap" hidden><label for="sWStart">عرض البداية (م)</label><input id="sWStart" class="num" type="text" inputmode="decimal" autocomplete="off" value="7"></div>
 <div class="sfield" id="sWEndWrap" hidden><label for="sWEnd">عرض النهاية (م)</label><input id="sWEnd" class="num" type="text" inputmode="decimal" autocomplete="off" value="8"></div>
 </div>
@@ -240,7 +252,7 @@ document.querySelectorAll('input[type=number]').forEach(el=>{el.type='text';el.i
 let lastResults=[];
 function layerTemplate(name='طبقة جديدة',thick='20',comp='98',factor='',loose='',compact='',density=''){
  let id='L'+Math.random().toString(36).slice(2,9);
- return `<div class="layer" data-id="${id}"><div class="layer-head"><span class="layer-title">${esc(name)}</span><button class="btn danger smallbtn no-print remove">حذف</button></div><div class="fields"><div class="field"><label>اسم الطبقة</label><input class="lname" value="${esc(name)}" /></div><div class="field"><label>السمك بعد الدمك (سم)</label><input class="num thick" inputmode="decimal" value="${thick}"></div><div class="field"><label>نسبة الدمك المطلوبة (%)</label><input class="num comp" inputmode="decimal" value="${comp}"><div class="hint">متطلب ضبط جودة، وليست معامل تحويل حجمي.</div></div><div class="field"><label>معامل حجم الفرش/المدموك (اختياري)</label><input class="num factor" inputmode="decimal" placeholder="مثال 1.18" value="${factor}"><div class="hint">يُدخل من القطاع التجريبي أو المواصفة.</div></div><div class="field"><label>الكثافة الجافة المفككة (طن/م³)</label><input class="num loose" inputmode="decimal" placeholder="اختياري" value="${loose}"></div><div class="field"><label>الكثافة الجافة بعد الدمك (طن/م³)</label><input class="num compact" inputmode="decimal" placeholder="اختياري" value="${compact}"></div><div class="field"><label>كثافة حساب الوزن (طن/م³)</label><input class="num density" inputmode="decimal" placeholder="اختياري" value="${density}"><div class="hint">مثال: أسفلت مدموك ≈ 2.35. المرجع كثافة المشروع.</div></div></div></div>`;}
+ return `<div class="layer" data-id="${id}"><div class="layer-head"><span class="layer-title">${esc(name)}</span><button class="btn danger smallbtn no-print remove">حذف</button></div><div class="fields"><div class="field"><label>اسم الطبقة</label><input class="lname" value="${esc(name)}" /></div><div class="field"><label>السمك بعد الدمك (سم)</label><input class="num thick" inputmode="decimal" value="${thick}"></div><div class="field"><label>نسبة الدمك المطلوبة (%)</label><input class="num comp" inputmode="decimal" value="${comp}"><div class="hint">متطلب ضبط جودة، وليست معامل تحويل حجمي.</div></div><div class="field"><label>معامل الدمك: فضفاض ÷ مدموك (اختياري)</label><input class="num factor" inputmode="decimal" placeholder="مثال 1.18" value="${factor}"><div class="hint">يُدخل من القطاع التجريبي أو المواصفة.</div></div><div class="field"><label>الكثافة الجافة المفككة (طن/م³)</label><input class="num loose" inputmode="decimal" placeholder="اختياري" value="${loose}"></div><div class="field"><label>الكثافة الجافة بعد الدمك (طن/م³)</label><input class="num compact" inputmode="decimal" placeholder="اختياري" value="${compact}"></div><div class="field"><label>كثافة حساب الوزن (طن/م³)</label><input class="num density" inputmode="decimal" placeholder="اختياري" value="${density}"><div class="hint">مثال: أسفلت مدموك ≈ 2.35. المرجع كثافة المشروع.</div></div></div></div>`;}
 function addLayer(data){$('layers').insertAdjacentHTML('beforeend',data?layerTemplate(...data):layerTemplate('طبقة جديدة','20','98','','','',''));}
 const DEFAULT_LAYERS=[['تربة إحلال','30','98','','','',''],['طبقة أساس مساعد','20','98','','','',''],['طبقة أساس','15','98','','','',''],['طبقة رابطة أسفلتية','6','96','','','','']];
 $('layers').addEventListener('click',e=>{if(e.target.classList.contains('remove')){e.target.closest('.layer').remove();}});
@@ -560,6 +572,7 @@ const DEFAULTS=collectState();
  const decs=v=>{v=Math.abs(v);let d=0;while(d<8&&Math.abs(r(v,d)-v)>1e-9)d++;return d;};
  const F=(n,mn,mx)=>{if(!Number.isFinite(n))return '—';if(mn>mx)mx=mn;return n.toLocaleString('en-US',{minimumFractionDigits:mn,maximumFractionDigits:mx});};
  const esc2=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const uHTML=u=>esc2(u).replace('²','<sup>2</sup>').replace('³','<sup>3</sup>');
 
  // أقل عدد أرقام عشرية للمساحة يخلّي معادلة الحجم تنتج نفس ناتج v4 بالحرف
  const fitA=(aVal,bVal,resDisp,resDp)=>{
@@ -568,27 +581,40 @@ const DEFAULTS=collectState();
  };
 
  const P=(v,dp,mn)=>({v:v,dp:dp,mn:mn===undefined?0:mn});
- const RW=(label,parts,res,resDp,unit,cls,lhs,resMin)=>({label:label,parts:parts,res:res,resDp:resDp,unit:unit,cls:cls||'',lhs:lhs||'',resMin:resMin||0});
+ const RW=(label,parts,res,resDp,unit,cls,lhs,resMin,op)=>({label:label,parts:parts,res:res,resDp:resDp,unit:unit,cls:cls||'',lhs:lhs||'',resMin:resMin||0,op:op||'×'});
 
  var lastText='';
 
- function render(rows,head,notes){
-  g('sHead').textContent=head;
-  const txt=[];
-  g('sEqs').innerHTML=rows.map(function(x){
-   const lhs=x.lhs?x.lhs:x.parts.map(function(p){return F(p.v,p.mn,p.dp);}).join(' × ');
+ function rowsHTML(rows){
+  return rows.map(function(x){
+   const lhs=x.lhs?x.lhs:x.parts.map(function(p){return F(p.v,p.mn,p.dp);}).join(' '+x.op+' ');
    const rs=F(x.res,x.resMin,x.resDp);
-   txt.push(x.label+': '+lhs+' = '+rs+' '+x.unit);
-   return '<div class="eqrow '+(x.cls||'')+'"><div class="eqlabel">'+esc2(x.label)+'</div><div class="eqmath" dir="ltr">'+lhs+' = <b>'+rs+'</b> <span class="u" dir="rtl">'+esc2(x.unit).replace('²','<sup>2</sup>').replace('³','<sup>3</sup>')+'</span></div></div>';
-  }).join('');
+   return {plain:x.label+': '+lhs+' = '+rs+' '+x.unit,
+     html:'<div class="eqrow '+(x.cls||'')+'"><div class="eqlabel">'+esc2(x.label)+'</div><div class="eqmath" dir="ltr">'+lhs+' = <b>'+rs+'</b>'+(x.unit==='%'?'':' ')+'<span class="u" dir="rtl">'+uHTML(x.unit)+'</span></div></div>'};
+  });
+ }
+
+ function render(rows,head,notes,revRows){
+  const f=rowsHTML(rows);
+  g('sHead').textContent=head;
+  g('sEqs').innerHTML=f.map(function(x){return x.html;}).join('');
   g('sNote').innerHTML=notes.join('<br>');
-  lastText=head+'\n'+txt.join('\n');
+  var txt=head+'\n'+f.map(function(x){return x.plain;}).join('\n');
+  if(revRows&&revRows.length){
+   const rv=rowsHTML(revRows);
+   g('sRev').innerHTML=rv.map(function(x){return x.html;}).join('');
+   txt+='\n\nبالعكس — من التوريد للقطاع:\n'+rv.map(function(x){return x.plain;}).join('\n');
+  } else {
+   g('sRev').innerHTML='<div class="sempty">اكتب كمية التوريد (الفضفاض) عشان تعرف بتصفي على كام متر مدموك.</div>';
+  }
+  lastText=txt;
  }
 
  function emptyState(msg){
   g('sHead').textContent='';
   g('sEqs').innerHTML='<div class="sempty">'+msg+'</div>';
   g('sNote').textContent='';
+  g('sRev').innerHTML='';
   lastText='';
  }
 
@@ -596,15 +622,15 @@ const DEFAULTS=collectState();
   const L=toNum(g('sLength').value), W=toNum(g('sWidth').value), Tcm=toNum(g('sThick').value);
   if(!(L>0)||!(W>0)||!(Tcm>0)){emptyState('اكتب <b>الطول</b> و<b>العرض</b> و<b>السمك</b>، والنتيجة والمعادلة هيظهروا هنا على طول.');return;}
 
-  const rows=[],notes=[];
-  let wVal=W;
+  const rows=[],notes=[],rev=[];
+  let wVal=W, avgRow=null;
 
   if(g('sWidthMode').value==='ends'){
    const w1=toNum(g('sWStart').value), w2=toNum(g('sWEnd').value);
    if(!(w1>0)||!(w2>0)){emptyState('العرض متغير: اكتب عرض البداية وعرض النهاية، أو رجّع العرض «ثابت».');return;}
    const avg=(w1+w2)/2; wVal=avg;
-   rows.push(RW('متوسط العرض',[],avg,Math.max(2,decs(avg)),'م','small',
-     '('+F(w1,0,Math.max(2,decs(w1)))+' + '+F(w2,0,Math.max(2,decs(w2)))+') ÷ 2'));
+   avgRow=RW('متوسط العرض',[],avg,Math.max(2,decs(avg)),'م','small',
+     '('+F(w1,0,Math.max(2,decs(w1)))+' + '+F(w2,0,Math.max(2,decs(w2)))+') ÷ 2');
   }
 
   const areaExact=L*wVal;
@@ -613,46 +639,59 @@ const DEFAULTS=collectState();
   const volDisp=r(volExact,3);
   const fa=fitA(areaExact,T,volDisp,3);
 
+  if(avgRow) rows.push(avgRow);
   rows.push(RW('مساحة الطريق',[P(L,decs(L)),P(wVal,decs(wVal))],r(L*wVal,fa.dp),fa.dp,'م²'));
   rows.push(RW('الكمية الهندسية بعد الدمك',[P(fa.v,fa.dp),P(T,decs(T),2)],volDisp,3,'م³','main','',2));
 
   const comp=toNum(g('sComp').value), rho=toNum(g('sRho').value);
-  let ton=null;
-  if(comp>0&&rho>0){
-   const rc=r(comp/100,4), rd=r(rho,3);
-   ton=r(volDisp*rc*rd,3);
-   rows.push(RW('الوزن المطلوب بعد الدمك',[P(volDisp,3,2),P(rc,decs(rc),2),P(rd,decs(rd),2)],ton,3,'طن','','',2));
-  } else {
-   notes.push('اكتب نسبة الدمك والكثافة عشان الوزن المطلوب يطلع.');
-  }
-
-  let sup=null, fd=null;
   const fac=toNum(g('sFactor').value);
-  if(fac>0){ fd=r(fac,3); sup=r(volDisp*fd,3); }
-
   const wpct=toNum(g('sWaste').value);
   const wd=wpct>0?r(wpct,2):0, mult=wpct>0?r(1+wd/100,4):1;
+  const f=Math.round(fac*1000)/1000;
 
-  if(ton!==null&&wd>0){
-   const tonW=r(ton*mult,3);
-   rows.push(RW('الوزن مع الهدر '+F(wd,0,2)+'%',[P(ton,3,2),P(mult,decs(mult),2)],tonW,3,'طن','','',2));
-  }
-  if(sup!==null){
-   rows.push(RW('كمية التوريد بالمتر المكعب',[P(volDisp,3,2),P(fd,decs(fd),2)],sup,3,'م³','','',2));
+  let sup=null;
+  if(f>0){
+   sup=r(volDisp*f,3);
+   rows.push(RW('التوريد المطلوب (فضفاض)',[P(volDisp,3,2),P(f,decs(f),2)],sup,3,'م³','','',2));
    if(wd>0){
     const supW=r(sup*mult,3);
     rows.push(RW('التوريد مع الهدر '+F(wd,0,2)+'%',[P(sup,3,2),P(mult,decs(mult),2)],supW,3,'م³','','',2));
    }
+   const inc=r((f-1)*100,2);
+   rows.push(RW('نسبة الزيادة في التوريد',[],inc,2,'%','small','('+F(f,0,decs(f))+' − 1) × 100'));
   }
-  if(wd>0&&ton===null&&sup===null) notes.push('اكتب نسبة الدمك والكثافة (أو معامل الفرش) عشان الهدر يتحسب على كمية.');
+
+  if(comp>0&&rho>0){
+   const rc=r(comp/100,4), rd=r(rho,3);
+   const ton=r(volDisp*rc*rd,3);
+   rows.push(RW('الوزن المطلوب بعد الدمك',[P(volDisp,3,2),P(rc,decs(rc),2),P(rd,decs(rd),2)],ton,3,'طن','','',2));
+   if(wd>0){
+    const tonW=r(ton*mult,3);
+    rows.push(RW('الوزن مع الهدر '+F(wd,0,2)+'%',[P(ton,3,2),P(mult,decs(mult),2)],tonW,3,'طن','','',2));
+   }
+  } else {
+   notes.push('اكتب نسبة الدمك والكثافة عشان الوزن المطلوب يطلع.');
+  }
+  if(!(f>0)) notes.push('اكتب معامل الدمك (فضفاض ÷ مدموك) عشان التوريد يطلع.');
+
+  // الاتجاه العكسي: من التوريد الفضفاض للقطاع
+  const supIn=toNum(g('sSupply').value);
+  if(f>0&&supIn>0){
+   const sIn=r(supIn,3);
+   const net=r(sIn/f,3);
+   rev.push(RW('المصافي على القطاع',[P(sIn,3,2),P(f,decs(f),2)],net,3,'م³','main','',2,'÷'));
+   rev.push(RW('اللي بيروح في الدمك',[P(sIn,3,2),P(net,3,2)],r(sIn-net,3),3,'م³','','',2,'−'));
+   const dec=r((1-1/f)*100,2);
+   rev.push(RW('نسبة النقص بعد الدمك',[],dec,2,'%','small','(1 − 1 ÷ '+F(f,0,decs(f))+') × 100'));
+  }
 
   const name=(g('sName').value||'').trim()||'الطبقة';
   const head=name+' · سمك '+F(r(Tcm,2),0,2)+' سم'+(comp>0?' · دمك '+F(r(comp,2),0,2)+'%':'');
-  render(rows,head,notes);
+  render(rows,head,notes,rev);
  }
 
  function wire(){
-  ['sLength','sWidth','sThick','sName','sComp','sRho','sWaste','sFactor','sWStart','sWEnd'].forEach(function(id){
+  ['sLength','sWidth','sThick','sName','sComp','sRho','sWaste','sFactor','sSupply','sWStart','sWEnd'].forEach(function(id){
    const el=g(id); if(el) el.addEventListener('input',calc);
   });
   g('sWidthMode').addEventListener('change',function(){
@@ -676,8 +715,8 @@ const DEFAULTS=collectState();
   });
   g('sReset').addEventListener('click',function(){
    g('sLength').value='1000'; g('sWidth').value='7.5'; g('sThick').value='30'; g('sName').value='أسفلت سطحية';
-   g('sComp').value='98'; g('sRho').value='2.35';
-   g('sWaste').value=''; g('sFactor').value='';
+   g('sComp').value='98'; g('sRho').value='2.35'; g('sFactor').value='1.25'; g('sSupply').value='15';
+   g('sWaste').value='';
    g('sWidthMode').value='fixed'; g('sWStartWrap').hidden=true; g('sWEndWrap').hidden=true;
    g('sWStart').value='7'; g('sWEnd').value='8';
    chips.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-thick')==='30');});
