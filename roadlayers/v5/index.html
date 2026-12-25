@@ -204,8 +204,8 @@ details.adv[open]>summary{border-bottom:1px solid var(--line);margin-bottom:13px
 <div class="field"><label>عرض الطريق الكلي (م)</label><input id="cfWidth" type="number" min="0" step="any" value="7.5"></div><div class="field"><label>نوع القطاع</label><select id="cfType"><option value="crown">تاج وسطي – ميل للجانبين</option><option value="one">ميل ناحية واحدة</option></select></div>
 <div class="field"><label>الميل العرضي (%)</label><input id="cfSlope" type="number" min="0" step="any" value="2.5"></div><div class="field"><label>منسوب المحور (م)</label><input id="cfRL" type="number" step="any" value="100"></div>
 <div class="field"><label>عرض الجانب الأيسر (م) – للقطاع الأحادي</label><input id="cfLeft" type="number" min="0" step="any" value="3.75"></div><div class="field"><label>اتجاه الميل الأحادي</label><select id="cfDir"><option value="right">ينخفض ناحية اليمين</option><option value="left">ينخفض ناحية اليسار</option></select></div>
-</div><div class="actions"><button class="btn" id="calcCross">احسب الميل العرضي</button></div><div class="stats" style="margin-top:12px"><div class="stat"><small id="cfDropLbl">فرق المنسوب عند الطرف (م)</small><strong id="cfDrop">0.000</strong></div><div class="stat"><small>منسوب الطرف الأيسر (م)</small><strong id="cfRLL">—</strong></div><div class="stat"><small>منسوب الطرف الأيمن (م)</small><strong id="cfRLR">—</strong></div></div></div>
-<div class="card"><h2>ثالثاً: الميل الجانبي (Side Slope)</h2><div class="fields"><div class="field"><label>عرض أعلى الطبقة (م)</label><input id="ssTop" type="number" min="0" step="any" value="7.5"></div><div class="field"><label>ارتفاع/سمك الطبقة الرأسي H (م)</label><input id="ssH" type="number" min="0" step="any" value="0.30"></div><div class="field"><label>الميل الأفقي لكل 1 رأسي (m)</label><input id="ssM" type="number" min="0" step="any" value="2"></div><div class="field"><label>عدد الجوانب</label><select id="ssSides"><option value="2">جانبان</option><option value="1">جانب واحد</option></select></div></div><div class="actions"><button class="btn" id="calcSide">احسب العرض</button></div><div class="stats" style="margin-top:12px"><div class="stat primary"><small>العرض عند أسفل الطبقة (م)</small><strong id="ssBottom">—</strong></div><div class="stat"><small>الزيادة الكلية في العرض (م)</small><strong id="ssExtra">—</strong></div></div><p class="mini">الميل 1 رأسي : 2 أفقي يعني m = 2. المعادلة تفترض ميلًا مستقيمًا ثابتًا على كل جانب.</p></div>
+</div><div class="actions"><button class="btn" id="calcCross">احسب الميل العرضي</button></div><div class="stats" style="margin-top:12px"><div class="stat"><small id="cfDropLbl">فرق المنسوب عند الطرف (م)</small><strong id="cfDrop">0.000</strong></div><div class="stat"><small>منسوب الطرف الأيسر (م)</small><strong id="cfRLL">—</strong></div><div class="stat"><small>منسوب الطرف الأيمن (م)</small><strong id="cfRLR">—</strong></div></div><p class="snote" id="cfNote" style="margin-top:9px"></p></div></div>
+<div class="card"><h2>ثالثاً: الميل الجانبي (Side Slope)</h2><div class="fields"><div class="field"><label>عرض أعلى الطبقة (م)</label><input id="ssTop" type="number" min="0" step="any" value="7.5"></div><div class="field"><label>ارتفاع/سمك الطبقة الرأسي H (م)</label><input id="ssH" type="number" min="0" step="any" value="0.30"></div><div class="field"><label>الميل الأفقي لكل 1 رأسي (m)</label><input id="ssM" type="number" min="0" step="any" value="2"></div><div class="field"><label>عدد الجوانب</label><select id="ssSides"><option value="2">جانبان</option><option value="1">جانب واحد</option></select></div></div><div class="actions"><button class="btn" id="calcSide">احسب العرض</button></div><div class="stats" style="margin-top:12px"><div class="stat primary"><small>العرض عند أسفل الطبقة (م)</small><strong id="ssBottom">—</strong></div><div class="stat"><small>الزيادة الكلية في العرض (م)</small><strong id="ssExtra">—</strong></div></div><p class="snote" id="ssNote" style="margin-top:9px"></p></div><p class="mini">الميل 1 رأسي : 2 أفقي يعني m = 2. المعادلة تفترض ميلًا مستقيمًا ثابتًا على كل جانب.</p></div>
 </div><div><div class="card"><h2>رسم توضيحي للقطاع</h2><div class="visual"><svg id="crossSvg" viewBox="0 0 600 300" role="img" aria-label="رسم قطاع عرضي"><line x1="35" y1="245" x2="565" y2="245" stroke="#9aa8b6" stroke-width="2"/><path d="M90 120 L300 65 L510 120" fill="none" stroke="#2674aa" stroke-width="5"/><path d="M90 120 L90 245 L510 245 L510 120" fill="#e7eff5" opacity=".7"/><line x1="300" y1="45" x2="300" y2="245" stroke="#d7ad57" stroke-dasharray="6 5"/><text x="300" y="28" text-anchor="middle" font-size="15" fill="#142c43">محور الطريق</text><text x="300" y="280" text-anchor="middle" font-size="13" fill="#526477">الرسم يتحدث بعد الحساب</text></svg></div><div id="crossText" class="notice">أدخل البيانات واضغط زر الحساب لعرض المناسيب والعروض.</div><h3>المعادلات المستخدمة</h3><p class="mini">العرض عند أي عمق: العرض عند العمق = العرض الأعلى + (عدد الجوانب × العمق × الميل).</p>
 <p class="mini">الميل العرضي: فرق المنسوب = المسافة الأفقية × (الميل % ÷ 100).</p><p class="mini">الميل الجانبي: العرض السفلي = العرض العلوي + عدد الجوانب × H × m.</p></div><div class="card"><h2>ملاحظات هندسية</h2><ul class="mini"><li>في القطاع ذي التاج الوسطي، يُحسب الهبوط من المحور إلى كل طرف على نصف العرض.</li><li>في الميل الأحادي، تُحدد المسافة من نقطة المنسوب المرجعي إلى الطرف حسب اتجاه الميل.</li><li>لا تخلط بين الميل العرضي لسطح الرصف وميل جوانب الردم أو الحفر.</li><li>عند وجود أكتاف أو ميول مختلفة أو انتقالات، يجب تقسيم القطاع إلى أجزاء وحساب كل جزء على حدة.</li></ul></div></div></div></section>
 <section id="sections" class="panel">
@@ -339,19 +339,35 @@ $('csv').onclick=()=>{
  downloadCSV('Ahmed_Fathi_Road_Quantities.csv',lines);
 };
 $('print').onclick=()=>printActive();
+function setNote(id,msg){const el=$(id);if(!el)return;el.textContent=msg||'';el.style.color=msg?'#a8761a':'#6b7d8f';}
 function cross(){
- const w=num('cfWidth'),s=num('cfSlope')/100,rl=num('cfRL'),type=$('cfType').value;
- if(!(w>0)||!(s>=0)||!Number.isFinite(rl)){alert('راجع العرض والميل والمنسوب.');return;}
+ const w=num('cfWidth'),sRaw=num('cfSlope'),rl=num('cfRL'),type=$('cfType').value;
+ const miss=[];
+ if(!(w>0))miss.push('عرض الطريق الكلي (م)');
+ if(!(sRaw>=0))miss.push('الميل العرضي (%)');
+ if(!Number.isFinite(rl))miss.push('منسوب المحور (م)');
+ if(miss.length){
+  $('cfDrop').textContent='—';$('cfRLL').textContent='—';$('cfRLR').textContent='—';
+  setNote('cfNote','ناقص: '+miss.join(' · ')+' — كمّل الخانات دي والنتيجة تطلع لوحدها.');
+  $('crossText').textContent='في بيانات ناقصة فوق، كمّلها عشان يطلع الحساب.';
+  return;
+ }
+ const s=sRaw/100;
  let left,right,drop,lbl;
  if(type==='crown'){
   drop=(w/2)*s;left=rl-drop;right=rl-drop;lbl='الهبوط من المحور إلى كل طرف (م)';
  }else{
   const wl=numOr('cfLeft',0),wr=w-wl;
-  if(!(wl>=0)||wr<0){alert('عرض الجانب الأيسر يجب أن يكون بين صفر والعرض الكلي.');return;}
+  if(!(wl>=0)||wr<0){
+   $('cfDrop').textContent='—';$('cfRLL').textContent='—';$('cfRLR').textContent='—';
+   setNote('cfNote','عرض الجانب الأيسر لازم يكون بين 0 و '+fmt(w,2)+' م.');
+   return;
+  }
   const dir=$('cfDir').value;
   if(dir==='right'){left=rl+wl*s;right=rl-wr*s;}else{left=rl-wl*s;right=rl+wr*s;}
   drop=w*s;lbl='الهبوط الكلي عبر عرض الطريق (م)';
  }
+ setNote('cfNote','');
  $('cfDropLbl').textContent=lbl;
  $('cfDrop').textContent=fmt(drop);$('cfRLL').textContent=fmt(left);$('cfRLR').textContent=fmt(right);
  $('crossText').textContent=type==='crown'
@@ -389,9 +405,20 @@ const wdSidesEl=$('wdSides');if(wdSidesEl)wdSidesEl.onchange=widthAtDepth;
 const calcWidthEl=$('calcWidth');if(calcWidthEl)calcWidthEl.onclick=widthAtDepth;
 widthAtDepth();
 $('calcCross').onclick=cross;
+['cfWidth','cfSlope','cfRL','cfLeft'].forEach(function(id){const el=$(id);if(el)el.oninput=cross;});
+['cfType','cfDir'].forEach(function(id){const el=$(id);if(el){el.onchange=cross;el.oninput=cross;}});
 function side(){
  const top=num('ssTop'),h=num('ssH'),m=num('ssM'),n=num('ssSides');
- if(!(top>=0)||!(h>=0)||!(m>=0)){alert('القيم لا يمكن أن تكون سالبة.');return;}
+ const miss=[];
+ if(!(top>=0))miss.push('عرض أعلى الطبقة (م)');
+ if(!(h>=0))miss.push('ارتفاع/سمك الطبقة (م)');
+ if(!(m>=0))miss.push('الميل الأفقي لكل 1 رأسي');
+ if(miss.length){
+  $('ssBottom').textContent='—';$('ssExtra').textContent='—';
+  setNote('ssNote','ناقص: '+miss.join(' · ')+' — كمّل الخانات دي والنتيجة تطلع لوحدها.');
+  return;
+ }
+ setNote('ssNote','');
  const extra=n*h*m,bottom=top+extra;
  $('ssBottom').textContent=fmt(bottom);$('ssExtra').textContent=fmt(extra);
  $('crossText').textContent=`الميل الجانبي: العرض أعلى الطبقة ${fmt(top)} م، الارتفاع ${fmt(h)} م، الميل 1:${fmt(m,2)}، والزيادة الكلية ${fmt(extra)} م. العرض عند أسفل الطبقة ${fmt(bottom)} م.`;
@@ -399,6 +426,9 @@ function side(){
  svg.innerHTML=`<path d="M${x1} ${y1} L${x2} ${y1} L${x2+dx/2} ${y2} L${x1-dx/2} ${y2} Z" fill="#e7eff5" stroke="#2674aa" stroke-width="4"/><line x1="300" y1="35" x2="300" y2="245" stroke="#d7ad57" stroke-dasharray="6 5"/><text x="300" y="25" text-anchor="middle" font-size="14" fill="#142c43">قطاع جانبي مبسط</text><text x="300" y="55" text-anchor="middle" font-size="13" fill="#142c43">${fmt(top)} م</text><text x="300" y="230" text-anchor="middle" font-size="13" fill="#142c43">${fmt(bottom)} م</text><text x="300" y="275" text-anchor="middle" font-size="12" fill="#526477">الزيادة الكلية في العرض = ${fmt(extra)} م</text>`;
 }
 $('calcSide').onclick=side;
+['ssTop','ssH','ssM'].forEach(function(id){const el=$(id);if(el)el.oninput=side;});
+const ssSidesEl2=$('ssSides');if(ssSidesEl2){ssSidesEl2.onchange=side;ssSidesEl2.oninput=side;}
+cross();side();
 const r4=v=>typeof v==='number'&&Number.isFinite(v)?Math.round(v*1e4)/1e4:v;
 function printActive(){const ps=[...document.querySelectorAll('.panel')];ps.forEach(x=>x.classList.add('print-hide'));const act=document.querySelector('.panel.active');if(act)act.classList.remove('print-hide');window.print();setTimeout(()=>ps.forEach(x=>x.classList.remove('print-hide')),600);}
 function downloadCSV(name,rows){rows=rows.map(r=>r.map(r4));const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
