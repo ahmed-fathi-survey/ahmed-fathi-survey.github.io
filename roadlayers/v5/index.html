@@ -57,6 +57,11 @@ details.adv[open] .advcaret{transform:rotate(180deg)}
 .eqrow.main .eqlabel{font-size:13.5px;color:var(--navy)}
 .eqrow.main .eqmath{font-size:15px}
 .eqrow.main .eqmath b{font-size:23px;line-height:1.2}
+.eqrow.warn{background:#fff9ea;border:1px solid #ecd9a6;border-radius:12px;padding:11px 13px;margin:6px 0}
+.eqrow.warn .eqlabel{color:#7a5b16;font-size:12.5px}
+.eqrow.warn .eqmath b{color:#a8761a}
+details.adv.inline{border:1px dashed var(--line);box-shadow:none;margin:16px 0 0;padding:0 12px}
+details.adv.inline>summary{padding:12px 0;font-size:13px}
 .sempty{background:#fff8e8;border:1px dashed #e3cb8d;border-radius:12px;padding:14px;font-size:13px;color:#7a5b16;line-height:1.6}
 .rhead{font-size:13px;color:var(--navy);font-weight:bold;margin-bottom:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .snote{font-size:12px;color:#6b7d8f;margin-top:10px;line-height:1.6}
@@ -84,7 +89,7 @@ details.adv[open]>summary{border-bottom:1px solid var(--line);margin-bottom:13px
 <nav class="tabs no-print"><button class="tab active" data-tab="simple">حساب طبقة</button><button class="tab" data-tab="quant">طبقات متعددة</button><button class="tab" data-tab="cross">القطاع والميول</button><button class="tab" data-tab="sections">حصر القطاعات</button><button class="tab" data-tab="earth">الحفر والردم</button><button class="tab" data-tab="guide">المعادلات</button></nav>
 
 <section id="simple" class="panel active">
-<div class="sintro"><b>حاسبة طبقة واحدة — بالخطوات</b><span>اكتب الطول والعرض والسمك، وظبّط معامل الدمك. تحت هتلاقي الكمية على القطاع والتوريد المطلوب، وفي الآخر تحويل بالعكس من التوريد للقطاع. كل رقم جنبه معادلته.</span></div>
+<div class="sintro"><b>حاسبة طبقة واحدة — بالخطوات</b><span>اكتب الطول والعرض والسمك، وظبّط معامل الدمك. الرقم الكبير هو <b style="display:inline">كمية التوريد اللي تطلبها</b>، وتحته الكمية الهندسية اللي هتوصل القطاع — وكل رقم جنبه معادلته.</span></div>
 
 <div class="card">
 <h2><span class="step">١</span>الطريق</h2>
@@ -114,13 +119,20 @@ details.adv[open]>summary{border-bottom:1px solid var(--line);margin-bottom:13px
 <h2><span class="step">٣</span>معاملات الحساب</h2>
 <div class="sfields">
 <div class="sfield"><label for="sFactor">معامل الدمك (فضفاض ÷ مدموك)</label><input id="sFactor" class="num" type="text" inputmode="decimal" autocomplete="off" value="1.25"><div class="shint">بيتحدد من المورد أو التجربة الميدانية — سن/تراب ≈ 1.25. مش رقم ثابت لكل مادة.</div></div>
-<div class="sfield"><label for="sComp">نسبة الدمك المطلوبة (%)</label><input id="sComp" class="num" type="text" inputmode="decimal" autocomplete="off" value="98"><div class="shint">من المواصفة — ٩٨٪ يعني الطبقة بتتدمك لـ٩٨٪ من أقصى كثافة معملية.</div></div>
+</div>
+<details class="adv inline no-print" id="sWeightBox">
+<summary><span class="advtitle"><span class="advcaret">⌄</span>الوزن بالطن (اختياري)</span><span class="advtag">مش مطلوب في الشغل اليومي</span></summary>
+<div class="advbody">
+<div class="sfields">
+<div class="sfield"><label for="sComp">نسبة الدمك في المواصفة (%)</label><input id="sComp" class="num" type="text" inputmode="decimal" autocomplete="off" value="98"><div class="shint">ضبط جودة، وبتدخل في الوزن بس — ٩٨٪ يعني الطبقة بتتدمك لـ٩٨٪ من أقصى كثافة معملية.</div></div>
 <div class="sfield"><label for="sRho">كثافة الطبقة المدموكة (طن/م³)</label><input id="sRho" class="num" type="text" inputmode="decimal" autocomplete="off" value="2.35"><div class="shint">أسفلت ≈ 2.35 · أساس حصوي ≈ 2.20 — عدّلها لو مادتك غير كده</div></div>
 </div>
 </div>
+</details>
+</div>
 
 <div class="card">
-<h2><span class="step">٤</span>من القطاع للتوريد</h2>
+<h2><span class="step">٤</span>الكمية اللي تطلبها</h2>
 <div class="rhead" id="sHead"></div>
 <div id="sEqs"></div>
 <div class="snote" id="sNote"></div>
@@ -640,39 +652,49 @@ const DEFAULTS=collectState();
   const fa=fitA(areaExact,T,volDisp,3);
 
   if(avgRow) rows.push(avgRow);
+  const areaDisp=fa.v;
   rows.push(RW('مساحة الطريق',[P(L,decs(L)),P(wVal,decs(wVal))],r(L*wVal,fa.dp),fa.dp,'م²'));
-  rows.push(RW('الكمية الهندسية بعد الدمك',[P(fa.v,fa.dp),P(T,decs(T),2)],volDisp,3,'م³','main','',2));
 
   const comp=toNum(g('sComp').value), rho=toNum(g('sRho').value);
   const fac=toNum(g('sFactor').value);
   const wpct=toNum(g('sWaste').value);
   const wd=wpct>0?r(wpct,2):0, mult=wpct>0?r(1+wd/100,4):1;
   const f=Math.round(fac*1000)/1000;
+  const Td=P(T,decs(T),2);
 
-  let sup=null;
   if(f>0){
-   sup=r(volDisp*f,3);
-   rows.push(RW('التوريد المطلوب (فضفاض)',[P(volDisp,3,2),P(f,decs(f),2)],sup,3,'م³','','',2));
+   // الرقم الأساسي: التوريد المطلوب من المورد
+   const sup=r(areaDisp*T*f,3);
+   rows.push(RW('التوريد المطلوب من المورد',[P(areaDisp,fa.dp),Td,P(f,decs(f),2)],sup,3,'م³','main','',2));
+   rows.push(RW('الكمية الهندسية على القطاع',[P(areaDisp,fa.dp),Td],volDisp,3,'م³','','',2));
    if(wd>0){
     const supW=r(sup*mult,3);
     rows.push(RW('التوريد مع الهدر '+F(wd,0,2)+'%',[P(sup,3,2),P(mult,decs(mult),2)],supW,3,'م³','','',2));
    }
    const inc=r((f-1)*100,2);
    rows.push(RW('نسبة الزيادة في التوريد',[],inc,2,'%','small','('+F(f,0,decs(f))+' − 1) × 100'));
+   const netIfEng=r(volDisp/f,3);
+   rows.push(RW('لو طلبت الهندسي بس — اللي هيوصل القطاع',[P(volDisp,3,2),P(f,decs(f),2)],netIfEng,3,'م³','warn','',2,'÷'));
+   rows.push(RW('النقص اللي هيحصل',[P(volDisp,3,2),P(netIfEng,3,2)],r(volDisp-netIfEng,3),3,'م³','warn','',2,'−'));
+  } else {
+   rows.push(RW('الكمية الهندسية على القطاع',[P(areaDisp,fa.dp),Td],volDisp,3,'م³','main','',2));
+   notes.push('اكتب معامل الدمك (فضفاض ÷ مدموك) عشان يطلعلك التوريد المطلوب.');
   }
 
-  if(comp>0&&rho>0){
-   const rc=r(comp/100,4), rd=r(rho,3);
-   const ton=r(volDisp*rc*rd,3);
-   rows.push(RW('الوزن المطلوب بعد الدمك',[P(volDisp,3,2),P(rc,decs(rc),2),P(rd,decs(rd),2)],ton,3,'طن','','',2));
-   if(wd>0){
-    const tonW=r(ton*mult,3);
-    rows.push(RW('الوزن مع الهدر '+F(wd,0,2)+'%',[P(ton,3,2),P(mult,decs(mult),2)],tonW,3,'طن','','',2));
+  const wBox=g('sWeightBox');
+  if(wBox&&wBox.open){
+   if(comp>0&&rho>0){
+    const rc=r(comp/100,4), rd=r(rho,3);
+    const ton=r(volDisp*rc*rd,3);
+    rows.push(RW('الوزن المطلوب بعد الدمك',[P(volDisp,3,2),P(rc,decs(rc),2),P(rd,decs(rd),2)],ton,3,'طن','','',2));
+    if(wd>0){
+     const tonW=r(ton*mult,3);
+     rows.push(RW('الوزن مع الهدر '+F(wd,0,2)+'%',[P(ton,3,2),P(mult,decs(mult),2)],tonW,3,'طن','','',2));
+    }
+   } else {
+    notes.push('اكتب نسبة الدمك والكثافة عشان الوزن المطلوب يطلع.');
    }
-  } else {
-   notes.push('اكتب نسبة الدمك والكثافة عشان الوزن المطلوب يطلع.');
   }
-  if(!(f>0)) notes.push('اكتب معامل الدمك (فضفاض ÷ مدموك) عشان التوريد يطلع.');
 
   // الاتجاه العكسي: من التوريد الفضفاض للقطاع
   const supIn=toNum(g('sSupply').value);
@@ -686,7 +708,7 @@ const DEFAULTS=collectState();
   }
 
   const name=(g('sName').value||'').trim()||'الطبقة';
-  const head=name+' · سمك '+F(r(Tcm,2),0,2)+' سم'+(comp>0?' · دمك '+F(r(comp,2),0,2)+'%':'');
+  const head=name+' · سمك '+F(r(Tcm,2),0,2)+' سم';
   render(rows,head,notes,rev);
  }
 
@@ -694,6 +716,8 @@ const DEFAULTS=collectState();
   ['sLength','sWidth','sThick','sName','sComp','sRho','sWaste','sFactor','sSupply','sWStart','sWEnd'].forEach(function(id){
    const el=g(id); if(el) el.addEventListener('input',calc);
   });
+  const wb=g('sWeightBox');
+  if(wb) wb.addEventListener('toggle',calc);
   g('sWidthMode').addEventListener('change',function(){
    const ends=g('sWidthMode').value==='ends';
    g('sWStartWrap').hidden=!ends; g('sWEndWrap').hidden=!ends;
